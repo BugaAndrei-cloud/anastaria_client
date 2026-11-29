@@ -1,0 +1,84 @@
+name: Copy ANASTARIA client 146 release assets
+on:
+  push:
+    branches: ['codex/client-146-assets']
+permissions:
+  contents: write
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - shell: bash
+        run: |
+          set -euo pipefail
+          cat > expected.txt <<'ARCHIVES'
+          talisman-art-138-talisman-art-new.zip 4e908188015b90f06674ac2c5d181eac80560aa03fef871daf92cb8a1ff8ca58 79765
+          full-038-003.zip 3a1f4b5b0e23391fbe4a161107675f6d93ae4dce5dd82f891e5260a05d56e8ed 56491174
+          full-038-004.zip 391534616bcd882edc49cf897835d48e68c5547b5de6a00b56c0f2521ad9083d 57653792
+          full-038-006.zip c456d696c567c30aa159102042c2c7fb2f6fa1fe366cf6e0dea54203a37c1e83 81670732
+          full-038-007.zip 7780ae325a38c02ea991d4bab4059ce477086e8eb05123d1fbf93e095bf8dc7d 66334039
+          full-038-008.zip 45a634413f5c666de8daaf7df640f9036a34f9ccb2e20238db2ebd3ca85ab801 99712736
+          full-038-010.zip 9ee9da8d79fe02261ad0b966eaab2470d33ac2a26362203e666b5038ea9b40be 75707529
+          full-038-011.zip 74c41db7212aecf30f20109e136b9816d487936735a6cd22d359133a66d3aa36 69657938
+          full-038-012.zip e73601ded41cc4a78b93f1b352c3f3c9fd80c9b4c8d5c97710285b4d31ca5cbc 65997814
+          full-038-014.zip f0ff1f75150b702a45c3ea9c781897bf1b3b284c764f522a56bd7249ec1cac2a 68968770
+          full-038-015.zip 8a7d3991946e09811938efa4a1c91a0cdb2fba141c0ad984d9c73551724b2cff 86863589
+          full-038-016.zip c1ee89fc0524153883d3637991eeae608ab2ddc764b636cec1fc8f162c1d5ed9 87577234
+          full-038-018.zip 21ba9323fd45145989d7baca94f4e3449e00d3df4e20914b60baf4c842d7a59a 57570271
+          screenshots-048.zip a92f29b5b26cc7d93ae691cadebe8f354f2691a44c6cef1421aa462a7bcd0631 265
+          guideevents-046-r52.zip 11012d26445d034a87ce07ca5646b01b4e5796b1e17ed2f9008ec6a1202a49a0 838
+          questmaster-080.zip 839ef8cc8ae1ceab237b770326d82a3f80111ce2c709514655f8a0806b055566 16628
+          f6-event-timer-078.zip d80ce953f3714d6c66296033a9e57796690ce36a6c6b1be0d1f23d63f4a1d70a 7376
+          itemsync-125.zip 197fbec579bfab3f9ebfe522970cd61b0e2bd067813ae7468b07a25b486494aa 120358
+          fog-064-r66.zip 9fa3c1eb010e237df6209e8a318c68978dccec75846ab5f29c1f13fd7c320de4 697
+          full-038-002-r67.zip 2770d7723caeb8c8ccc6a994bdb8f4bd6496718cc6b8732b9d1c067cd8e120e3 63367380
+          full-038-001-r68-gold98.zip e8f8f1ed972a4f2801579a00f97c7c747ad41dcb4f1b88d7d3d1fa5c5641a069 67991445
+          servername-049-r70.zip bc4bbc8f1591488dfba6c65a46cdd10629ac349ddd1456232f31ad0a6500cabe 229
+          atlans-scotch-cherry100-maps131.zip e4190c256b6bf91142e7f27b5f833d8f8d36fb3d8377deb99ffbc58c26b3d66d 18731838
+          slide-071.zip 8916b549118255d922534843e18e70bd975e65b3979284dfa49b64ca5b112818 9487
+          cashshop-045-r72.zip 36840cd8a81bdcac038bf79c4f89cc793f7ab5f5f70ec3ce0ad38464a126e112 2614
+          zencoins-086.zip 6164c7dee78a2add0b8466a8dff579cb94790dfb9ef261c000a80f52aae1099d 1229
+          monstercolor-073.zip 19afd76e9a2e78bbdb74dc4fcbd03636f122ac1489a09bff038be1cd5add2c30 1317979
+          cameracenter-069-r74.zip d0a3209fcba822a75553c2d282d9f8ae846f7fb673a61b81e98128501cb3692f 50181
+          full-038-017-r75.zip d0a039579f40f0cb4333ee4bc0e3e1a6e1a7a0bbaa3236b775be5417666a0f2d 48739577
+          full-038-009-r75.zip 855ba61f057bd2f6ad244752b490d512b4954f18638782eb265f7b11f5feb20f 83688212
+          lorencia-075.zip 8db7b5412307791d42970f15c1d81ef0285e7e8f48c51650d4e83c09d26a51b7 53451990
+          full-038-013-r76.zip 641e736b161fd2f121bbb9e45558f586a43ae3dac1e7028c059e1a4bfb3dec54 69348573
+          full-038-019-r76.zip bd742d1961b453e4cb1fd4439ebb1b584e8d2a95d4bb854e55457c7bc9ff86c6 15796251
+          nixie-lake-107-maps131.zip 3e196c896bfb31cc3a68f0bdec98a979baf5661b6980c1b04b1133df16a1a33c 12776842
+          alfa-armor-082.zip 27df89110a2b8588f4cbc833737987823392f736ed3eef9ee0446ed897316f0e 28813528
+          inventory-coins-104.zip 28a4487b735282f3a5e107622a501d52763f5a4b8f67c7c07448cfac4f932c15 10299
+          arena-minimap-108.zip e0d31c098f1a422d298c7228e322d54ba1841882bb7ba34b6d6a5bd341cc30a8 33547
+          winquest-119.zip 8bde4cd8d3688aa93734ddb42a3341d52928c9af00195e920da52b09dbf4ee21 65678
+          alfa-items-120.zip f7159be25c55dc576a1a4fa1696984813c83a2d610cd677bbb1ca927f46896ba 1737112
+          alfa-wings-122.zip e49c4de1f0c0b930087aad37109e28a4e906a5b12e5a3e977bbd1215454558c3 1498907
+          storm-talisman-model-128.zip 5c7019dfa1fe1e2298a2d7a4a56ded548b62110c9f45865b47528f8cf7067ef8 67482
+          full-038-005-r143-banners.zip 16d39e1075ac4711bada28960a485ac32104603c0bba247517151a66d06d9a0b 40735616
+          alfa-equipment-effects-134.zip cac9f443734e7264088f13251acfe4ed0f4cec57cd88dbdd58df7af5673b2145 11384
+          maps-banners-143.zip 1589510dcd672488684c35d1682d618a45369eca874c4453cd741b9679aeb8f6 67410374
+          storm-wing-charm-135.zip 42d84c8a4126fd29865b1d5de6d817ee9784e8c1dd3d173903d9f2a5949110a5 151863
+          ARCHIVES
+          gh release view client-146 --json isDraft --jq '.isDraft' | grep -qx true
+          gh release view client-146 --json assets --jq '.assets[] | [.name,.digest,.size] | @tsv' > uploaded.tsv
+          copy_one() {
+            local name="$1" digest="$2" size="$3"
+            local expected
+            printf -v expected '%s	sha256:%s	%s' "$name" "$digest" "$size"
+            if grep -Fxq "$expected" uploaded.tsv; then return; fi
+            local temp
+            temp="$(mktemp -d)"
+            gh release download client-145 --pattern "$name" --dir "$temp"
+            test "$(stat -c %s "$temp/$name")" = "$size"
+            echo "$digest  $temp/$name" | sha256sum -c -
+            if ! gh release upload client-146 "$temp/$name"; then
+              gh release view client-146 --json assets --jq '.assets[] | [.name,.digest,.size] | @tsv' | grep -Fx "$expected"
+            fi
+            rm -- "$temp/$name"
+            rmdir -- "$temp"
+          }
+          export -f copy_one
+          xargs -n3 -P6 bash -e -o pipefail -c 'copy_one "$@"' _ < expected.txt
