@@ -1,0 +1,38 @@
+--- a/Main/Pet.cpp
++++ b/Main/Pet.cpp
+@@ -39,4 +39,5 @@
+ 		&& Object->PetSlot != 7950
+ 		&& Object->PetSlot != 7864
++		&& Object->PetSlot != ITEM2(13, 79)
+ 		&& (Object->PetSlot < ITEM2(13, 200) || Object->PetSlot > ITEM2(13, 512)))
+ 	{
+@@ -45,8 +46,10 @@
+ 	else
+ 	{
+-		memset(&PetHP, 0, 255);
+ 		PetName[0] = 0;
+ 		switch (Object->PetSlot)
+ 		{
++		case ITEM2(13, 79):
++			lstrcpyA(PetName, "Panda");
++			break;
+ 		case 7827:
+ 			wsprintf(PetName, pGetTextLine_(pTextLineThis, 353));
+--- a/Main/WindowsStruct.cpp
++++ b/Main/WindowsStruct.cpp
+@@ -99,5 +99,5 @@
+ 		pSetTextColor(pTextThis(), 0xFFu, 0xFFu, 0xFFu, 0xFFu);
+ 		pSetBackgroundTextColor(pTextThis(), 0, 0, 0, 0);
+-		pDrawText(pTextThis(), 5, y + 27, (LPCTSTR)nameIndex, 0, 0, (LPINT)1, 0);
++		pDrawText(pTextThis(), 4, y + 27, (LPCTSTR)nameIndex, 69, 0, (LPINT)3, 0);
+ 
+ 		int v15 = (double)hp / (double)hpmax * 69.0;
+--- a/Main/Inter3.cpp
++++ b/Main/Inter3.cpp
+@@ -612,5 +612,5 @@
+ 	pSetTextColor(pTextThis(), 0xFFu, 0xFFu, 0xFFu, 0xFFu);
+ 	pSetBackgroundTextColor(pTextThis(), 0, 0, 0, 200);
+-	pDrawText(pTextThis(), x + 28, y + 5,  (LPCTSTR)nameIndex, 0, 0, (LPINT)8, 0);
++	pDrawText(pTextThis(), x, y + 5, (LPCTSTR)nameIndex, 50, 0, (LPINT)3, 0);
+ 
+ 	v15 = (double)hp / (double)hpmax * 50.0;
